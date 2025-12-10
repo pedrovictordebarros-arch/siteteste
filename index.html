@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Clínica Veterinária - Atendimento Online</title>
+  <link rel="stylesheet" href="./styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <img src="assets/logo.png" alt="Logo" class="logo" onerror="this.style.display='none'"/>
+        <div>
+          <h1 class="site-title">Clínica Vet</h1>
+          <p class="site-sub">Cuidado com amor para seu pet</p>
+        </div>
+      </div>
+      <nav class="nav">
+        <a href="#servicos">Serviços</a>
+        <a href="#agendamento">Agendar</a>
+        <a href="#contato">Contato</a>
+        <a href="admin.html" class="admin-link">Área do proprietário</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-inner">
+        <div>
+          <h2 id="heroMessage">Atendimento online e presencial com carinho</h2>
+          <p id="heroSub">Consultas, vacinas e suporte para seu cão ou gato.</p>
+          <div class="hero-actions">
+            <a id="whatsappLink" class="btn btn-primary" target="_blank" rel="noopener">Conversar pelo WhatsApp</a>
+            <a href="#agendamento" class="btn">Agendar Consulta</a>
+          </div>
+        </div>
+        <img id="heroImage" src="assets/hero-pet.jpg" alt="Veterinário com pet" />
+      </div>
+    </section>
+
+    <section id="servicos" class="container cards">
+      <h3>Serviços & Preços</h3>
+      <div class="grid">
+        <div class="card">
+          <h4>Consulta</h4>
+          <p class="price" id="price-consulta">R$ 0,00</p>
+          <p>Atendimento online ou presencial.</p>
+        </div>
+        <div class="card">
+          <h4>Vacina (ex. V8/V10)</h4>
+          <p class="price" id="price-vacina">R$ 0,00</p>
+          <p>Proteção completa para filhotes e adultos.</p>
+        </div>
+        <div class="card">
+          <h4>Atendimento Emergência</h4>
+          <p class="price" id="price-emergencia">R$ 0,00</p>
+          <p>Emergências e plantão (conforme disponibilidade).</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="agendamento" class="container form-section">
+      <h3>Agende uma consulta</h3>
+      <form id="bookingForm">
+        <div class="row">
+          <label>Nome do cliente <input type="text" id="name" required></label>
+          <label>Telefone (WhatsApp) <input type="tel" id="phone" required></label>
+        </div>
+        <div class="row">
+          <label>Nome do pet <input type="text" id="petName" required></label>
+          <label>Espécie <select id="species"><option>Cão</option><option>Gato</option><option>Outro</option></select></label>
+        </div>
+        <div class="row">
+          <label>Data desejada <input type="date" id="date" required></label>
+          <label>Hora <input type="time" id="time" required></label>
+        </div>
+        <label>Serviço <select id="service">
+          <option value="consulta">Consulta</option>
+          <option value="vacina">Vacina</option>
+          <option value="emergencia">Emergência</option>
+        </select></label>
+        <label>Observações <textarea id="notes" rows="3"></textarea></label>
+
+        <div class="actions">
+          <button type="submit" class="btn btn-primary">Enviar agendamento</button>
+          <button type="button" id="clearBtn" class="btn">Limpar</button>
+        </div>
+
+        <p id="formMessage" class="muted"></p>
+      </form>
+    </section>
+
+    <section id="contato" class="container contact-section">
+      <h3>Contato rápido</h3>
+      <p>Telefone/WhatsApp: <a id="whatsappNumber" href="#">(xx) xxxxx-xxxx</a></p>
+      <p>E-mail: <span id="emailContact">contato@clinicavet.com</span></p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <small>© <span id="siteOwner">Clínica Vet</span> - Todos os direitos reservados</small>
+    </div>
+  </footer>
+
+  <!-- Config (example) e app -->
+  <script src="js/config.example.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

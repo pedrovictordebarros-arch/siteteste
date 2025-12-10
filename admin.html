@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Admin - Clínica Vet</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="container">
+    <h2>Área do proprietário</h2>
+    <p>Faça login com seu e-mail (criado no Firebase) para alterar preços, textos e imagens.</p>
+
+    <div id="authSection">
+      <label>Email <input id="adminEmail" type="email"></label>
+      <label>Senha <input id="adminPass" type="password"></label>
+      <div class="actions">
+        <button id="loginBtn" class="btn btn-primary">Entrar</button>
+        <button id="createBtn" class="btn">Criar conta admin</button>
+      </div>
+      <p id="authMsg" class="muted"></p>
+    </div>
+
+    <div id="editor" style="display:none;">
+      <h3>Editar conteúdo do site</h3>
+      <label>Título principal <input id="inpHero" /></label>
+      <label>Subtítulo <input id="inpHeroSub" /></label>
+      <label>Imagem (URL em /assets) <input id="inpImage" /></label>
+      <label>Whatsapp <input id="inpWhats" /></label>
+      <label>Preço - Consulta <input id="inpPrecoConsulta" /></label>
+      <label>Preço - Vacina <input id="inpPrecoVacina" /></label>
+      <label>Preço - Emergência <input id="inpPrecoEmerg" /></label>
+
+      <div class="actions">
+        <button id="saveBtn" class="btn btn-primary">Salvar no Firestore</button>
+        <button id="logoutBtn" class="btn">Sair</button>
+      </div>
+      <p id="saveMsg" class="muted"></p>
+    </div>
+
+  </div>
+
+  <script src="./js/config.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+  <script src="./js/jsAdmin.js"></script>
+</body>
+</html>
